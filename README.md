@@ -18,23 +18,27 @@ Profit.
 
 ## Windows right-click menu
 
-After building, run:
+After building, run the setup script:
 
 ```powershell
 .\JetBrains-Toolbox-ContextMenu-Setup.ps1
 ```
 
-A small window shows whether the menu entry is installed and offers **Install** or **Uninstall**. To skip the window, use `-Install` or `-Uninstall`.
+A small window shows whether the menu entry is installed:
 
-This adds an **Open with JetBrains IDE** entry when you right-click a folder, or the empty space inside one. It shows the same IDE picker and opens that folder in the IDE you click.
+- **Not installed:** it shows the exe it will register and an **INSTALL** button.
+- **Installed:** it shows the registered command and an **UNINSTALL** button.
+
+Once installed, right-clicking a folder, or the empty space inside one, offers **Open with JetBrains IDE**. It shows the same IDE picker and opens that folder in the IDE you click.
 
 - No admin rights needed. It is registered for the current user only (`HKCU`).
 - On Windows 11 it's under **Show more options** (or Shift+Right-click / Shift+F10).
 - The registry stores the full path to `Choose-JetBrainsIDE.exe`. If you move the exe, run the installer again, or pass `-ExePath <path>`.
+- Drives don't get the entry in the main view, but Explorer's side panel offers it on drives anyway, like it does with other apps' folder entries. That's how Explorer treats the side panel.
 
-To remove it:
+To install or remove it without the window:
 
 ```powershell
+.\JetBrains-Toolbox-ContextMenu-Setup.ps1 -Install
 .\JetBrains-Toolbox-ContextMenu-Setup.ps1 -Uninstall
 ```
-
