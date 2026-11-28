@@ -1,0 +1,5 @@
+# JetBrains IDE per-user state
+.idea/
+
+# Build output
+*.exe

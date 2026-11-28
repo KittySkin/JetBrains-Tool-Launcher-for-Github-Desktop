@@ -6,6 +6,14 @@ param (
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
+# Normalize the incoming path. When launched from the Explorer context menu on a drive
+# root, "C:\" arrives as 'C:"' because the trailing backslash escapes the closing quote.
+$RepoPath = $RepoPath.Trim().Trim('"').TrimEnd('\')
+if ($RepoPath -match '^[A-Za-z]:$') {
+    # Drive root: use "C:\." so a trailing backslash never escapes a quote downstream
+    $RepoPath = "$RepoPath\."
+}
+
 # 1. JetBrains Toolbox scripts directory
 $ToolboxDir = "$env:LOCALAPPDATA\JetBrains\Toolbox\scripts"
 
@@ -45,7 +53,7 @@ $Form.TopMost = $true
 $Label = New-Object System.Windows.Forms.Label
 $Label.Location = New-Object System.Drawing.Point(20, 15)
 $Label.Size = New-Object System.Drawing.Size(330, 35)
-$Label.Text = "Choose an IDE to open repository:`n$RepoPath"
+$Label.Text = "Choose an IDE to open:`n$RepoPath"
 $Form.Controls.Add($Label)
 
 $Y = 55
