@@ -125,7 +125,7 @@ $ActionBtn.Font = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.
 $ActionBtn.UseVisualStyleBackColor = $true
 $Form.Controls.Add($ActionBtn)
 
-function Update-View {
+function Show-MenuState {
     $installed = Get-InstalledCommand
     if ($installed) {
         $Label.Text = "'$MenuText' is INSTALLED.`n`nCommand:`n$installed"
@@ -160,8 +160,8 @@ $ActionBtn.Add_Click({
             [System.Windows.Forms.MessageBoxIcon]::Error
         ) | Out-Null
     }
-    Update-View
+    Show-MenuState
 })
 
-Update-View
+Show-MenuState
 [void]$Form.ShowDialog()
